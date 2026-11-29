@@ -15,6 +15,10 @@ Este arquivo dá contexto a agentes de código sobre este repositório.
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm start       # servir o build
+npm run lint    # ESLint (eslint-config-next/core-web-vitals)
+npm run lint:fix
+npm run format        # Prettier (com ordenação de classes do Tailwind)
+npm run format:check
 ```
 
 ## Convenções

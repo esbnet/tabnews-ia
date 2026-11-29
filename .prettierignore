@@ -1,0 +1,14 @@
+# Lockfiles e arquivos gerados
+package-lock.json
+skills-lock.json
+
+# Skills de agentes instaladas de terceiros
+.agents/
+.claude/
+
+# Arquivos de ferramentas locais
+.odysseusignore
+.odysseusrules
+
+# Em UTF-16; converter para UTF-8 antes de formatar
+README.md
