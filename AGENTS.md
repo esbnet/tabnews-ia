@@ -24,3 +24,4 @@ npm run format:check
 ## Convenções
 
 - O idioma do projeto e da interface é português (pt-BR).
+- Hook de pre-commit (Husky + lint-staged): roda `eslint --fix` e `prettier --write` nos arquivos em stage; erros de ESLint bloqueiam o commit.
