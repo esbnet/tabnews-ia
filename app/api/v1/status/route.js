@@ -22,7 +22,7 @@ export async function GET() {
     return Response.json({
       date: new Date().toISOString(),
       version: packageJson.version,
-      database: { ...rows[0], version: "999.0" },
+      database: rows[0],
     });
   } catch (error) {
     console.error(

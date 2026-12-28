@@ -1,4 +1,5 @@
 import { describe, expect, inject, test } from "vitest";
+import { Client } from "pg";
 
 const urlBase = inject("urlBase");
 
@@ -34,6 +35,19 @@ describe("páginas", () => {
   });
 
   test("a rota de status retorna a versão do banco", async () => {
-    await fetch(`${urlBase}/api/v1/status`);
+    const resposta = await fetch(`${urlBase}/api/v1/status`);
+    const dados = await resposta.json();
+    const cliente = new Client({ connectionString: process.env.DATABASE_URL });
+
+    await cliente.connect();
+    try {
+      const resultado = await cliente.query(
+        "SELECT current_setting('server_version') AS version",
+      );
+
+      expect(dados.database.version).toBe(resultado.rows[0].version);
+    } finally {
+      await cliente.end();
+    }
   });
 });
