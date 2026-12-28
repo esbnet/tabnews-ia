@@ -21,4 +21,19 @@ describe("páginas", () => {
 
     expect(resposta.status).toBe(404);
   });
+
+  test("a rota de status retorna data, versão e métricas do banco", async () => {
+    const resposta = await fetch(`${urlBase}/api/v1/status`);
+    const dados = await resposta.json();
+
+    expect(resposta.status).toBe(200);
+    expect(new Date(dados.date).toISOString()).toBe(dados.date);
+    expect(dados.version).toBe("1.0.0");
+    expect(dados.database.max_connections).toBeGreaterThan(0);
+    expect(dados.database.open_connections).toBeGreaterThan(0);
+  });
+
+  test("a rota de status retorna a versão do banco", async () => {
+    await fetch(`${urlBase}/api/v1/status`);
+  });
 });

@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");
+const { loadEnvConfig } = require("@next/env");
 
 const TEMPO_LIMITE_MS = 30_000;
 
@@ -50,6 +51,24 @@ function desligar(processo) {
 }
 
 export default async function setup(project) {
+  const nodeEnv = process.env.NODE_ENV;
+  process.env.NODE_ENV = "development";
+  try {
+    loadEnvConfig(process.cwd(), true);
+  } finally {
+    if (nodeEnv === undefined) {
+      delete process.env.NODE_ENV;
+    } else {
+      process.env.NODE_ENV = nodeEnv;
+    }
+  }
+
+  if (!process.env.DATABASE_URL) {
+    throw new Error(
+      "DATABASE_URL é obrigatório para executar os testes E2E com PostgreSQL.",
+    );
+  }
+
   const build = spawnSync(process.execPath, [nextBin, "build"], {
     stdio: "inherit",
   });
